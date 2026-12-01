@@ -7,13 +7,13 @@ class GenuaryTitles{
     this.sfbs=[]
     // this.sfbs[0]=new SplitFlapBoard(0, width*0.0,height*0.44,-0.25,width*1,32)
     // this.sfbs[1]=new SplitFlapBoard(0, width*0.015,height*0.48,-0.25, width*1,32)
-    this.sfbs[0]=new SplitFlapBoard(0, -width*1/64,height*0.83,-0,width*1.025,32)
+    this.sfbs[0]=new SplitFlapBoard(0, 0,height*0.575,-0,width*1.0,32)
     this.sfbs[0].setMessages(messages1)
-    this.sfbs[1]=new SplitFlapBoard(0, -width*1/64,height*0.87,-0, width*1.025,32)
+    this.sfbs[1]=new SplitFlapBoard(0, 0,height*0.65,-0, width*1.0,32)
     this.sfbs[1].setMessages(messages2)
-    this.sfbs[2]=new SplitFlapBoard(0, -width*1/64,height*0.91,-0, width*1.025,32)
+    this.sfbs[2]=new SplitFlapBoard(0, 0,height*0.725,-0, width*1.0,32)
     this.sfbs[2].setMessages(messages3)
-    this.sfbs[3]=new SplitFlapBoard(0, -width*1/64,height*0.95,-0, width*1.025,32)
+    this.sfbs[3]=new SplitFlapBoard(0, 0,height*0.8,-0, width*1.0,32)
     this.sfbs[3].setMessages(messages4)
   }
   
@@ -214,28 +214,29 @@ class Flap{
   }
   
   show(){
+    let offset=0.01
     colorMode(RGB)
-    fill(40)
+    fill(20)
     // fill(200,180,0)
     // noFill()
     noStroke()
     push()
     translate(this.x,this.y)
     rectMode(CORNER)
-    rect(-this.s/2,-this.s*1.025,this.s,this.s,this.s*0.1,this.s*0.1,0,0)
-    rect(-this.s/2,this.s*0.025,this.s,this.s,0,0,this.s*0.1,this.s*0.1)
+    rect(-this.s/2,-this.s*(1+offset),this.s,this.s,this.s*0.1,this.s*0.1,0,0)
+    rect(-this.s/2,this.s*offset,this.s,this.s,0,0,this.s*0.1,this.s*0.1)
     this.currentImage.showTop(0,-this.s*0.025)
     this.prevImage.showBottom(0,this.s*0.025)
     push()
-    fill(40+(1-abs(this.displaying))*120)
+    fill(20+(1-abs(this.displaying))*120)
     // fill(200+(1-abs(this.displaying))*50,180+(1-abs(this.displaying))*50,0)
     if(this.displaying<0){
       scale(1,0-this.displaying)
-      rect(-this.s/2,-this.s*1.025,this.s,this.s,this.s*0.1,this.s*0.1,0,0)
+      rect(-this.s/2,-this.s*(1+offset),this.s,this.s,this.s*0.1,this.s*0.1,0,0)
       this.prevImage.showTop(0,-this.s*0.025)
     } else {
       scale(1,this.displaying)
-      rect(-this.s/2,this.s*0.025,this.s,this.s,0,0,this.s*0.1,this.s*0.1)
+      rect(-this.s/2,this.s*offset,this.s,this.s,0,0,this.s*0.1,this.s*0.1)
       this.currentImage.showBottom(0,this.s*0.025)
     }
     pop()
