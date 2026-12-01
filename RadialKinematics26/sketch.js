@@ -7,16 +7,19 @@ let showTrace=false
 let showBalls=true
 let frondTraceLen=300
 let numSegs=15
+let followRate=0.25
+let numBalls=7
 
 function setup() {
   createCanvas(windowWidth,windowHeight);
+  baseFrondSeglen=height*0.1
   frondRad=height*0.25
   var aStep=TWO_PI/numFronds;
   for(var i=0; i<numFronds; i++){
     fronds.push(new Frond(width/2+cos(i*aStep)*frondRad, height/2+sin(i*aStep)*frondRad,baseFrondSeglen,numSegs,frondTraceLen));
   }
   // rp=new RadialPoints(width/2, height/2,height*0.25,9);
-  rp=new LinearPoints(width/2, height/2,9);
+  rp=new LinearPoints(width/2, height/2,numBalls);
 }
 
 function draw() {
@@ -25,7 +28,7 @@ function draw() {
   if(showBalls){
   }
   fronds.forEach(function(f){
-    f.run(rp.points,showFrond);
+    f.run(rp.points,showFrond, showTrace);
     if(showTrace){
       f.showTrace()
     }
@@ -45,7 +48,7 @@ function keyPressed(){
 }
 
 function LinearPoints(x,y,n){
-  let baseRate=1.2
+  let baseRate=height/400
 
   this.points=[]
   for(var i=0; i<n; i++){
@@ -153,7 +156,7 @@ function Frond(x,y,baseLen,n,frondTraceLen){
     endShape()
   }
   
-  this.run=function(allPoints, showFrond){
+  this.run=function(allPoints, showFrond, showTrace){
     var npx,npy;
     var nearestIndex;
     var nearest=1000;
@@ -183,12 +186,16 @@ function Frond(x,y,baseLen,n,frondTraceLen){
       if(showFrond){
         segs[i].show();
       }
-      if(i===segs.length-1){
-        trace.push({x:segs[i].end.x, y:segs[i].end.y})
-        // console.log(trace)
-        if(trace.length>traceMaxLen){
-          trace.shift()
+      if(showTrace){
+        if(i===segs.length-1){
+          trace.push({x:segs[i].end.x, y:segs[i].end.y})
+          // console.log(trace)
+          if(trace.length>traceMaxLen){
+            trace.shift()
+          }
         }
+      } else {
+        trace=[]
       }
     }
   }
@@ -218,7 +225,7 @@ function Segment(x,y,l,fixed, w){
     if(soft){
       var diff=target.copy();
       diff.sub(this.end);
-      diff.mult(0.2*response);
+      diff.mult(followRate*response);
       this.end.add(diff);
       
     }else{
@@ -228,12 +235,12 @@ function Segment(x,y,l,fixed, w){
     newBody.setMag(this.body.mag());
     this.body=newBody;
     this.calcBase();
-  };
+  }; 
   
   this.show=function(){
     push();
     translate(this.base.x, this.base.y);
-    stroke(120,100);
+    stroke(0,150,180,100);
     strokeWeight(w);
     line(0,0,this.body.x, this.body.y);
     pop();
